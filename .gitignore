@@ -1,3 +1,15 @@
 # Godot 4+ specific ignores
-.godot/
-/android/
+**/.godot/
+**/android/
+
+# .NET / C# build outputs
+**/bin/
+**/obj/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.rsuser
+*.suo

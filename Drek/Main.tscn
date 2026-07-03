@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmuqlh7jd8b2s"]
+
+[ext_resource type="Script" uid="uid://flwy1rhe70eu" path="res://Main.cs" id="1_glv2v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bjqgx"]
+
+[node name="Node3D" type="Node3D" unique_id=2113641898]
+script = ExtResource("1_glv2v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1734090962]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 3, 8)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1902789163]
+transform = Transform3D(0.707107, 0.5, 0.5, 0, 0.707107, -0.707107, -0.707107, 0.5, 0.5, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=692413982]
+mesh = SubResource("BoxMesh_bjqgx")
