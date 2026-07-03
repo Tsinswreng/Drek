@@ -122,3 +122,45 @@ sln的話 一般C\#項目 有csproj的情況下
 2026_0703_211027[
 .godot裏面放的是甚麼東西? 爲甚麼要排除被git
 ]
+
+#[
+````md
+我已经直接把最小场景骨架建好了，当前可用文件是：
+
+- [Main.tscn](/E:/_code/Drek/Drek/Main.tscn)
+- [Ground.tscn](/E:/_code/Drek/Drek/Scenes/World/Ground.tscn)
+- [PlayerPawn.tscn](/E:/_code/Drek/Drek/Scenes/Actors/PlayerPawn.tscn)
+- [PrototypeCameraRig.tscn](/E:/_code/Drek/Drek/Scenes/Camera/PrototypeCameraRig.tscn)
+
+现在 `Main.tscn` 不再直接塞一个方块了，而是实例化了这 3 个子场景：
+- `Ground`：一块有碰撞的大地面
+- `PlayerPawn`：一个胶囊体角色原型
+- `PrototypeCameraRig`：一个原型相机位
+- 另外保留了主场景里的 `DirectionalLight3D`
+
+我也顺手验证过了，[Drek.csproj](/E:/_code/Drek/Drek/Drek.csproj) 在你当前的 `net10.0` 配置下仍然能正常 `dotnet build`，没有报错。
+
+你现在直接回到 Godot：
+1. 让它刷新一下文件系统
+2. 打开 [Main.tscn](/E:/_code/Drek/Drek/Main.tscn)
+3. 点运行
+
+正常的话，你会看到：
+- 一块大地面
+- 地面上一个胶囊角色
+- 一个固定视角的相机
+
+下一步最合理的是二选一：
+- 给 `PrototypeCameraRig` 加最简单的鼠标旋转
+- 给 `PlayerPawn` 加最简单的移动
+
+我建议先做相机，不然 3D 原型会很难继续看和调。
+````
+]
+
+2026_0703_212506[
+能不能先讓遊戲中的視角可移動
+就是 wasd + 鼠標、類似MC的飛行模式一樣
+]
+
+
