@@ -90,7 +90,7 @@ public partial class PrototypeCameraRig {
 
 		// step 4: 使用節點自身基向量換算到世界位移，保證前後左右與視角一致。
 		var WorldDirection
-			= (-GlobalBasis.Z * LocalDirection.Z)
+			= (GlobalBasis.Z * LocalDirection.Z)
 			+ (GlobalBasis.X * LocalDirection.X)
 			+ (Vector3.Up * LocalDirection.Y);
 
