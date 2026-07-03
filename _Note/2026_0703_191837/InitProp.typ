@@ -97,3 +97,28 @@ public partial class Main : Node3D
 這樣就進入真正的玩法原型了。
 ````
 ]
+
+
+2026_0703_194835[
+看
+E:\_code\CsNgaq\UpdSln.sh
+
+vscode中編輯C\#的話 沒有sln
+則lsp不會正常工作
+你看看是不是應該在這個項目根本錄裏也弄個UpdSln
+]
+
+
+
+2026_0703_210656[
+我直接把csproj 改成.net10了
+sln的話 一般C\#項目 有csproj的情況下
+構建項目時 .sln是可有可無的吧
+那.sln是純給lsp看的 不用太糾結他內容
+
+]
+
+
+2026_0703_211027[
+.godot裏面放的是甚麼東西? 爲甚麼要排除被git
+]
