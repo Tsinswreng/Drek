@@ -5,6 +5,16 @@ public partial class Main {
 	/// 初始化場景內節點引用。
 	public override partial void _Ready() {
 		Camera = GetNode<Camera3D>("PrototypeCameraRig/Camera3D");
+		PawnActionPanel = GetNode<Control>("CanvasLayer/PawnActionPanel");
+		ClosePawnActionButton = GetNode<Button>("CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer/HeaderHBox/ClosePawnActionButton");
+		MovePawnButton = GetNode<Button>("CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer/MovePawnButton");
+
+		// step 1: 綁定 UI 事件；面板行為先全部由 Main 統一管理。
+		ClosePawnActionButton.Pressed += OnClosePawnActionButtonPressed;
+		MovePawnButton.Pressed += OnMovePawnButtonPressed;
+
+		// step 2: 啟動時沒有選中角色，操作面板必須隱藏。
+		PawnActionPanel.Visible = false;
 		GD.Print("Drek started.");
 	}
 
@@ -57,9 +67,34 @@ public partial class Main {
 		}
 
 		SelectedPawn = Pawn;
+		IsMoveModeActive = false;
 
+		// step 3: 若有選中角色，則高亮並顯示操作面板；否則隱藏面板。
 		if(SelectedPawn is not null) {
 			SelectedPawn.SetSelected(true);
+			PawnActionPanel.Visible = true;
+			MovePawnButton.Text = "移動";
+			return;
 		}
+
+		PawnActionPanel.Visible = false;
+		MovePawnButton.Text = "移動";
+	}
+
+	/// 關閉角色操作面板。
+	/// 目前“關閉”直接視為取消選中，避免角色高亮留在場上但 UI 消失。
+	private void OnClosePawnActionButtonPressed() {
+		SetSelectedPawn(null);
+	}
+
+	/// 進入角色移動模式。
+	/// 這一版先只切狀態，不真正執行位移；下一步再接移動瞄準。
+	private void OnMovePawnButtonPressed() {
+		if(SelectedPawn is null) {
+			return;
+		}
+
+		IsMoveModeActive = true;
+		MovePawnButton.Text = "移動中";
 	}
 }

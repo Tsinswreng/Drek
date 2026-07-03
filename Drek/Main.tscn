@@ -16,3 +16,32 @@ script = ExtResource("1_glv2v")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1902789163]
 transform = Transform3D(0.707107, 0.5, 0.5, 0, 0.707107, -0.707107, -0.707107, 0.5, 0.5, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PawnActionPanel" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 224.0
+offset_bottom = 150.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PawnActionPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PawnActionPanel/MarginContainer"]
+
+[node name="HeaderHBox" type="HBoxContainer" parent="CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer"]
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+size_flags_horizontal = 3
+text = "角色操作"
+
+[node name="ClosePawnActionButton" type="Button" parent="CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+text = "X"
+
+[node name="MovePawnButton" type="Button" parent="CanvasLayer/PawnActionPanel/MarginContainer/VBoxContainer"]
+text = "移動"
