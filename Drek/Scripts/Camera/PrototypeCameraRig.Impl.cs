@@ -17,10 +17,10 @@ public partial class PrototypeCameraRig {
 			return;
 		}
 
-		// step 2: 左鍵重新抓取鼠標，恢復第一人稱/飛行視角控制。
+		// step 2: 右鍵重新抓取鼠標，給左鍵騰出來做場景點選。
 		if(Event is InputEventMouseButton MouseButtonEvent
 			&& MouseButtonEvent.Pressed
-			&& MouseButtonEvent.ButtonIndex == MouseButton.Left) {
+			&& MouseButtonEvent.ButtonIndex == MouseButton.Right) {
 			Input.MouseMode = Input.MouseModeEnum.Captured;
 			return;
 		}
